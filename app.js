@@ -241,7 +241,7 @@
     var li = d.linkedin || {};
     var em = d.email || {};
     var mbo = findAsset(d, 'mbo-guide');
-    var liPending = li.status !== 'ok' ? 'Waiting for LinkedIn to approve API access.' : null;
+    var liPending = li.status !== 'ok' ? 'Connecting to LinkedIn.' : null;
     var emPending = em.status !== 'ok' ? 'Connecting to HubSpot.' : null;
 
     var tiles = [
@@ -283,7 +283,7 @@
       }).join('');
       var table = '<div class="card"><div class="table-wrap"><table>' + thead + '<tbody>' + rows + '</tbody></table></div></div>';
       return '<section class="section wrap" id="linkedin">' + head +
-        pendingWrap(table, 'Under construction', 'LinkedIn post analytics will appear here as soon as LinkedIn approves API access. Every campaign post since ' + fmtYmd(d.linkedinStart) + ' will load automatically.') +
+        pendingWrap(table, 'Under construction', 'LinkedIn post analytics will appear here once the LinkedIn connection is active. Every post since ' + fmtYmd(d.linkedinStart) + ' will load automatically.') +
         '</section>';
     }
 
@@ -294,8 +294,9 @@
         '<td class="num">' + fmtInt(p.impressions) + '</td><td class="num">' + (fmtPct(p.engagementRate) || '0%') + '</td>' +
         '<td class="num">' + (p.hasLink ? (fmtPct(p.ctr) || '0%') : 'No link') + '</td><td class="num">' + (p.hasLink ? fmtInt(p.clicks) : 'No link') + '</td></tr>';
     }).join('') : '<tr><td colspan="7" class="empty">No campaign posts published yet.</td></tr>';
+    var asOf = li.stale && li.asOf ? '<p class="note">LinkedIn figures as of ' + esc(fmtDateTime(li.asOf)) + '.</p>' : '';
     return '<section class="section wrap" id="linkedin">' + head +
-      '<div class="card"><div class="table-wrap"><table>' + thead + '<tbody>' + body + '</tbody></table></div></div></section>';
+      '<div class="card"><div class="table-wrap"><table>' + thead + '<tbody>' + body + '</tbody></table></div></div>' + asOf + '</section>';
   }
 
   function renderEmail(d) {
