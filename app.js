@@ -510,7 +510,10 @@
   var lastHeight = 0;
   function postHeight() {
     if (window.parent === window) return;
-    var h = Math.ceil(document.documentElement.scrollHeight);
+    // Measure the content itself. scrollHeight never drops below the iframe's own height,
+    // so it could only grow and left an empty gap under the footer.
+    var foot = document.querySelector('.foot');
+    var h = Math.ceil(foot ? foot.getBoundingClientRect().bottom + (window.pageYOffset || 0) : document.body.getBoundingClientRect().height);
     if (Math.abs(h - lastHeight) < 2) return;
     lastHeight = h;
     window.parent.postMessage({ type: 'dw-dash-height', height: h }, CFG.embedOrigin || '*');
